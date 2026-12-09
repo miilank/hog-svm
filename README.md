@@ -53,7 +53,7 @@ Normalizuje se cijeli blok, a ne jedna celija, jer se tako uzima u obzir osvjetl
 
 > PITANJE: KAKO CEMO POMOCU OVOGA ZNATI JE LI NESTO NA SLICI NEKI OBJEKAT KOJI SE TRAZI
 
-Iz slike ekstraktujemo HOG features i saljemo ih u SVM klasifikator koji nam kaze da li je na slici covjek ili ne. "Human Model" sa slike nije poseban filter, vec su to tezine (w) koje je linearni SVM naucio tokom obucavanja, nacrtane na istom gridu kao HOG. Linearni SVM odlucuje racunanjem Y = X * Coef^T + bias, gdje je X HOG vektor isjecka, a Coef koeficijenti (tezine) koje je SVM naucio. Ako je Y veci od 0, jeste covjek, a ako je manji od 0, nije. Ovo je detaljnije objasnjeno u dijelu o SVM-u. Slika "Human Model" je zapravo Coef nacrtan na istom gridu kao HOG, pa je to "mnozenje sa templejtom" upravo ovo racunanje.
+Iz isjecka slike se izracuna HOG, to je X (3780 brojeva). "Human Model" sa slike je Coef, tj. koeficijenti (tezine) koje je linearni SVM naucio tokom obucavanja, nacrtani na istom gridu kao HOG. Svaki broj iz HOG-a se pomnozi sa svojim koeficijentom (a1*x1, a2*x2, ..., a3780*x3780). Slika "Output of convolving" prikazuje te proizvode prije sabiranja: svijetla mjesta su dijelovi slike koji su najvise uticali na odluku da je covjek. Na kraju se svi proizvodi saberu i doda se bias, i to je Y = X * Coef^T + bias. Ako je Y veci od 0, jeste covjek, a ako je manji od 0, nije. Ovo je detaljnije objasnjeno u dijelu o SVM-u.
 
 ![HOG features, naucene tezine SVM-a i odluka](docs/images/image-11.png)
 
