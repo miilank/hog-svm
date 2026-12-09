@@ -139,8 +139,6 @@ Formula sa slike je Y = X * Coef^T + bias, gdje je:
 - Coef koeficijenti zapisani kao red (matrica 1 x n), a ^T znaci transponovano, tj. red se okrene u kolonu (matrica n x 1)
 - red (1 x n) puta kolona (n x 1) daje jedan broj (1 x 1)
 
-*X je u nasem slucaju HOG vektor jednog isjecka (1 x 3780), Coef su koeficijenti koje je SVM naucio na treningu, a Y je jedan broj ciji znak kaze da li je objekat ili nije, a magnituda koliko je SVM siguran. HOG (X) se mijenja za svaki isjecak, a Coef i bias su uvijek isti, jer ih SVM nauci jednom.
-
 1D:
 ```
 [x] * [a] + b = a*x + b
@@ -167,8 +165,31 @@ HOG (3780D):
                        [a3780]
 ```
 
+*X je u nasem slucaju HOG vektor jednog isjecka (1 x 3780), Coef su koeficijenti koje je SVM naucio na treningu, a Y je jedan broj ciji znak kaze da li je objekat ili nije, a magnituda koliko je SVM siguran. HOG (X) se mijenja za svaki isjecak, a Coef i bias su uvijek isti, jer ih SVM nauci jednom.
+
+```
+         HOG isjecka              koeficijenti SVM-a
+[x1  x2  ...  x3780]   *   [a1   ]   +  b   =   Y
+                           [a2   ]
+                           [...  ]
+                           [a3780]
+      (1 x 3780)            (3780 x 1)        (1 x 1)
+```
+
 Dakle, zapis preko matrica je samo kraci nacin da se napise ista jednacina, bez obzira na to da li ima 2 ili 3780 dimenzija.
 
 Isto se moze uraditi za vise podataka odjednom: ako X ima m redova (m isjecaka, svaki je jedan red od 3780 brojeva), onda je X matrica m x 3780, i X * Coef^T daje m x 1, tj. po jedan rezultat za svaki isjecak. Ovako sklearn racuna za cijeli test skup odjednom.
 
 ![Granica u 1D, 2D i 3D i zapis preko matrica](docs/images/svm-5.png)
+
+---
+
+> PITANJE: KOJA MAGNITUDA, HOG ILI SVM
+
+Rijec magnituda se koristi za dvije razlicite stvari:
+- Magnituda u HOG-u je jacina ivice jednog piksela. Racuna se po Pitagori, korijen iz (X^2 + Y^2), gdje su X i Y promjene svjetline lijevo-desno i gore-dolje. Npr. korijen iz (30^2 + 50^2) = 58. Racuna se dok se pravi HOG vektor.
+- Magnituda u SVM-u je apsolutna vrijednost rezultata Y = X * Coef^T + bias, tj. rezultat bez znaka. Npr. za Y = -4 magnituda je 4. Govori koliko je tacka daleko od granice, tj. koliko je SVM siguran u odluku. Racuna se kada SVM odlucuje.
+
+Dakle, HOG magnituda kaze koliko je jaka ivica, a SVM magnituda koliko je SVM siguran.
+
+---
