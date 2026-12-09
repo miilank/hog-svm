@@ -139,6 +139,8 @@ Formula sa slike je Y = X * Coef^T + bias, gdje je:
 - Coef koeficijenti zapisani kao red (matrica 1 x n), a ^T znaci transponovano, tj. red se okrene u kolonu (matrica n x 1)
 - red (1 x n) puta kolona (n x 1) daje jedan broj (1 x 1)
 
+*X je u nasem slucaju HOG vektor jednog isjecka (1 x 3780), Coef su koeficijenti koje je SVM naucio na treningu, a Y je jedan broj ciji znak kaze da li je objekat ili nije, a magnituda koliko je SVM siguran. HOG (X) se mijenja za svaki isjecak, a Coef i bias su uvijek isti, jer ih SVM nauci jednom.
+
 1D:
 ```
 [x] * [a] + b = a*x + b
