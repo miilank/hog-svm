@@ -193,3 +193,9 @@ Rijec magnituda se koristi za dvije razlicite stvari:
 Dakle, HOG magnituda kaze koliko je jaka ivica, a SVM magnituda koliko je SVM siguran.
 
 ---
+
+> Rezimirano
+
+Dakle, imamo HOG deskriptor isjecka (X). Treba nam "Human Model", tj. koeficijenti (Coef) koje SVM nauci na trening skupu tako da granica izmedju pozitivnih i negativnih primjera ima najvecu marginu. Ti isti koeficijenti se zatim primjenjuju na test skup i na svaku novu sliku. HOG se pomnozi sa koeficijentima element po element, i to je "Output of convolving with human model". Kada se svi ti proizvodi saberu i doda se bias, dobije se Y. Po znaku od Y znam da li je na slici covjek (objekat za koji je SVM treniran) ili nije.
+
+---
