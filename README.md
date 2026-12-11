@@ -1,3 +1,20 @@
+### Pokretanje
+
+Postoje dvije verzije rjesenja. Obje daju isti rezultat (MAE 0.65) i pokrecu se iz korijena projekta:
+
+- `index.py` - pri svakom pokretanju obucava SVM iz foldera `train` (`train/pos` i `train/neg`), pa zatim broji kocke na snimcima. Potrebni su folder `train` i biblioteka scikit-learn.
+
+      python index.py data
+
+- `index_v2.py` - koeficijenti obucenog SVM-a (`COEF` i `BIAS`) su upisani direktno u kod, pa nije potreban ni folder `train` ni scikit-learn. Ova verzija je predata, jer sistem za predaju dobija samo jedan fajl.
+
+      python index_v2.py data
+
+Koeficijenti za `index_v2.py` su dobijeni iz istog foldera `train`, na nacin opisan u docstring-u funkcije `main` u `index_v2.py`, a ispis je sacuvan u `tezine.txt`.
+
+Argument `data` je folder u kojem se nalaze `count.csv` i folder `videos`. Ako se ne navede, koristi se `data`. Program ispisuje MAE.
+
+
 ### Teorija - HOG (https://youtu.be/28xk5i1_7Zc?list=LL)
 
 Hog ne prepoznaje nista sam. On sliku pretvara u niz brojeva koji opisuje oblik objekta preko ivica. Taj niz brojeva se zove vektor osobina. Ideja je da se objekat najbolje vidi gdje su ivice i u kom pravcu idu. Boje nisu bitne.
