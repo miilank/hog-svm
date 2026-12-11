@@ -1,6 +1,3 @@
-### Tok izrade:
-> Ovo je dokumentovano razmisljanje tokom izrade ovog projekta. Jedna konstatacija vazi samo za taj trenutak i ne mora da znaci da je tacna u tom trenutku, jer je moguce da sam ispravio i nadogradio to.
-
 ### Teorija - HOG (https://youtu.be/28xk5i1_7Zc?list=LL)
 
 Hog ne prepoznaje nista sam. On sliku pretvara u niz brojeva koji opisuje oblik objekta preko ivica. Taj niz brojeva se zove vektor osobina. Ideja je da se objekat najbolje vidi gdje su ivice i u kom pravcu idu. Boje nisu bitne.

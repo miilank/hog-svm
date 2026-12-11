@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# # pomocni frejmovi za pravljenje trening skupa (prave se sa helpers/frames.sh)
+frames_cubes/
+frames_no_cubes/
